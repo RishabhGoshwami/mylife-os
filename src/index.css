@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #6366f1;
+}
+
+/* Default Dark Theme */
+:root,
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --app-bg: #09090b;
+  --surface: #111114;
+  --surface-secondary: rgba(255, 255, 255, 0.03);
+  --surface-elevated: #18181b;
+  --border: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --input-bg: #09090b;
+  --hover-bg: rgba(255, 255, 255, 0.08);
+}
+
+/* Light Theme */
+[data-theme="light"],
+.light {
+  color-scheme: light;
+
+  --app-bg: #f4f5f9;
+  --surface: #ffffff;
+  --surface-secondary: #f4f4f5;
+  --surface-elevated: #ffffff;
+  --border: rgba(24, 24, 27, 0.1);
+  --text-primary: #09090b;
+  --text-secondary: #3f3f46;
+  --text-muted: #71717a;
+  --input-bg: #ffffff;
+  --hover-bg: #e4e4e7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background-color: var(--app-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #6366f1;
+  color: #ffffff;
+}
+
+/* Global Theme Utility Classes */
+.theme-bg {
+  background-color: var(--app-bg);
+}
+
+.theme-surface {
+  background-color: var(--surface);
+}
+
+.theme-surface-secondary {
+  background-color: var(--surface-secondary);
+}
+
+.theme-surface-elevated {
+  background-color: var(--surface-elevated);
+}
+
+.theme-border {
+  border-color: var(--border);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-input {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.theme-hover:hover {
+  background-color: var(--hover-bg);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
